@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLEBA SEED SECONDARY SCHOOL - Complete Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a4b8c;
+            --secondary: #f8b739;
+            --light: #f5f5f5;
+            --dark: #333;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --sidebar-width: 250px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--primary);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar-header .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .sidebar-menu {
+            padding: 1rem 0;
+        }
+        
+        .sidebar-menu ul {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: all 0.3s;
+        }
+        
+        /* Top Header */
+        .top-header {
+            background: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Content Area */
+        .content {
+            padding: 1.5rem;
+        }
+        
+        .page-section {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background: #153a6e;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #e0a32d;
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th, table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        /* File Upload Styles */
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .file-list {
+            margin-top: 1.5rem;
+        }
+        
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Messaging Styles */
+        .message-list {
+            max-height: 500px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .message-item {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .message-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .message-item.unread {
+            background: #e8f4fd;
+            font-weight: 600;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .message-preview {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Calendar Styles */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #ddd;
+            border: 1px solid #ddd;
+        }
+        
+        .calendar-day {
+            background: white;
+            padding: 0.5rem;
+            min-height: 100px;
+        }
+        
+        .calendar-day.header {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            padding: 0.5rem;
+        }
+        
+        .calendar-day.other-month {
+            background: #f9f9f9;
+            color: #aaa;
+        }
+        
+        .calendar-event {
+            background: var(--info);
+            color: white;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+            }
+            
+            .sidebar.active {
+                width: var(--sidebar-width);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: var(--warning);
+            color: var(--dark);
+        }
+        
+        .status-approved {
+            background: var(--success);
+            color: white;
+        }
+        
+        .status-rejected {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Role Badges */
+        .role-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .role-admin {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .role-teacher {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .role-student {
+            background: var(--info);
+            color: white;
+        }
+        
+        .role-parent {
+            background: var(--success);
+            color: white;
+        }
+        
+        /* Portal Announcements */
+        .announcement-item {
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            background: #f9f9f9;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+        
+        .announcement-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .announcement-meta {
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">OSS</div>
+                <div>
+                    <h2>OLEBA SEED</h2>
+                    <span>Secondary School</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-target="students"><i class="fas fa-users"></i> Students</a></li>
+                <li><a href="#" class="nav-link" data-target="teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                <li><a href="#" class="nav-link" data-target="results"><i class="fas fa-chart-bar"></i> Results</a></li>
+                <li><a href="#" class="nav-link" data-target="admissions"><i class="fas fa-user-plus"></i> Admissions</a></li>
+                <li><a href="#" class="nav-link" data-target="messages"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="#" class="nav-link" data-target="calendar"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+                <li><a href="#" class="nav-link" data-target="documents"><i class="fas fa-file-alt"></i> Documents</a></li>
+                <li><a href="#" class="nav-link" data-target="portal"><i class="fas fa-door-open"></i> School Portal</a></li>
+                <li><a href="#" class="nav-link" data-target="settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="user-info">
+                <div class="user-avatar">EE</div>
+                <div>
+                    <div>Eneku Elisher <span class="role-badge role-admin">Admin</span></div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">Last login: Today, 10:30 AM</div>
+                    
+<a href="mailto:enekuelisher@gmail.com" style="color: #28a745;">Email Me</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page-section active">
+                <h2 class="section-title">Dashboard Overview</h2>
+                
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Students</h3>
+                        <div class="number">1,245</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>New Admissions</h3>
+                        <div class="number">87</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Teachers</h3>
+                        <div class="number">58</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-book"></i>
+                        <h3>Subjects</h3>
+                        <div class="number">24</div>
+                    </div>
+                </div>
+                
+                <div class="recent-activities">
+                    <h3 class="section-title">Recent Activities</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Activity</th>
+                                    <th>User</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2023-10-15</td>
+                                    <td>New student admission: John Doe</td>
+                                    <td>Admin</td>
+                                    <td>
+                                        <button class="btn btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2023-10-14</td>
+                                    <td>Term results uploaded for Form 3</td>
+                                    <td>Teacher</td>
+                                    <td>
+                                        <button class="btn btn-sm">View</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2023-10-13</td>
+                                    <td>Student record updated: Mary Johnson</td>
+                                    <td>Admin</td>
+                                    <td>
+                                        <button class="btn btn-sm">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="page-section">
+                <h2 class="section-title">
+                    <span>Student Management</span>
+                    <button class="btn" id="addStudentBtn">Add New Student</button>
+                </h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Gender</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>OSS2023001</td>
+                                <td>John Doe</td>
+                                <td>Form 3A</td>
+                                <td>Male</td>
+                                <td>john.doe@example.com</td>
+                                <td><span class="status-badge status-approved">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm">Edit</button>
+                                    <button class="btn btn-sm btn-secondary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>OSS2023002</td>
+                                <td>Mary Johnson</td>
+                                <td>Form 2B</td>
+                                <td>Female</td>
+                                <td>mary.j@example.com</td>
+                                <td><span class="status-badge status-approved">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm">Edit</button>
+                                    <button class="btn btn-sm btn-secondary">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Teachers Section -->
+            <section id="teachers" class="page-section">
+                <h2 class="section-title">
+                    <span>Teacher Management</span>
+                    <button class="btn" id="addTeacherBtn">Add New Teacher</button>
+                </h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Teacher ID</th>
+                                <th>Name</th>
+                                <th>Subjects</th>
+                                <th>Classes</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>OSS-T001</td>
+                                <td>Mr Azindi Leonard BEA</td>
+                                <td>Mathematics</td>
+                                <td>both O' and A' level</td>
+                                <td>l.azindi@oleba.edu </td>
+                                <td><span class="status-badge status-approved">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm">Edit</button>
+                                    <button class="btn btn-sm btn-secondary">View</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>OSS-T002</td>
+                                <td>Mrs. Enzama Francis</td>
+                                <td>Physics and Mathematics</td>
+                                <td>O'level</td>
+                                <td>f.enzama@oleba.edu</td>
+                                <td><span class="status-badge status-approved">Active</span></td>
+                                <td>
+                                    <button class="btn btn-sm">Edit</button>
+                                    <button class="btn btn-sm btn-secondary">View</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="page-section">
+                <h2 class="section-title">Results Management</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="enter-results">Enter Results</button>
+                    <button class="tab-btn" data-tab="view-results">View Results</button>
+                    <button class="tab-btn" data-tab="report-cards">Report Cards</button>
+                </div>
+                
+                <div id="enter-results" class="tab-content active">
+                    <div class="form-group">
+                        <label for="result-class">Select Class</label>
+                        <select id="result-class" class="form-control">
+                            <option value="">-- Select Class --</option>
+                            <option value="form1">Form 1</option>
+                            <option value="form2">Form 2</option>
+                            <option value="form3">Form 3</option>
+                            <option value="form4">Form 4</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="result-subject">Select Subject</label>
+                        <select id="result-subject" class="form-control">
+                            <option value="">-- Select Subject --</option>
+                            <option value="math">Mathematics</option>
+                            <option value="english">English</option>
+                            <option value="science">Science</option>
+                            <option value="history">History</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="result-term">Select Term</label>
+                        <select id="result-term" class="form-control">
+                            <option value="">-- Select Term --</option>
+                            <option value="term1">First Term</option>
+                            <option value="term2">Second Term</option>
+                            <option value="term3">Third Term</option>
+                        </select>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Score</th>
+                                    <th>Grade</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>OSS2023001</td>
+                                    <td>John Doe</td>
+                                    <td><input type="number" class="form-control" value="85" style="width: 80px;"></td>
+                                    <td>A</td>
+                                    <td>Excellent</td>
+                                </tr>
+                                <tr>
+                                    <td>OSS2023002</td>
+                                    <td>Mary Johnson</td>
+                                    <td><input type="number" class="form-control" value="76" style="width: 80px;"></td>
+                                    <td>B+</td>
+                                    <td>Good</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <button class="btn btn-success">Save Results</button>
+                </div>
+                
+                <div id="view-results" class="tab-content">
+                    <p>Results viewing interface would be displayed here.</p>
+                </div>
+                
+                <div id="report-cards" class="tab-content">
+                    <p>Report card generation interface would be displayed here.</p>
+                </div>
+            </section>
+
+            <!-- Admissions Section -->
+            <section id="admissions" class="page-section">
+                <h2 class="section-title">Admissions Management</h2>
+                
+                <div class="admission-stats" style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+                    <div class="stat-card" style="background: #e8f4fd; padding: 15px; border-radius: 8px; text-align: center; flex: 1; margin: 0 10px;">
+                        <h3>Pending Applications</h3>
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">24</div>
+                    </div>
+                    <div class="stat-card" style="background: #e8f4fd; padding: 15px; border-radius: 8px; text-align: center; flex: 1; margin: 0 10px;">
+                        <h3>Approved This Month</h3>
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--success);">15</div>
+                    </div>
+                    <div class="stat-card" style="background: #e8f4fd; padding: 15px; border-radius: 8px; text-align: center; flex: 1; margin: 0 10px;">
+                        <h3>Rejected This Month</h3>
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--danger);">3</div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Applicant Name</th>
+                                <th>Applied For</th>
+                                <th>Date Applied</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>APP20230045</td>
+                                <td>David Smith</td>
+                                <td>Form 1</td>
+                                <td>2023-10-10</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-sm">Review</button>
+                                    <button class="btn btn-sm btn-success">Approve</button>
+                                    <button class="btn btn-sm btn-danger">Reject</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>APP20230044</td>
+                                <td>Sarah Williams</td>
+                                <td>Form 2</td>
+                                <td>2023-10-08</td>
+                                <td><span class="status-badge status-approved">Approved</span></td>
+                                <td>
+                                    <button class="btn btn-sm">View</button>
+                                    <button class="btn btn-sm btn-danger">Revoke</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages" class="page-section">
+                <h2 class="section-title">
+                    <span>Messaging System</span>
+                    <button class="btn" id="composeMessageBtn">Compose Message</button>
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: 300px 1fr; gap: 20px;">
+                    <div class="message-list">
+                        <div class="message-item unread">
+                            <div class="message-header">
+                                <span class="message-sender">Dr. James Wilson</span>
+                                <span style="font-size: 0.8rem;">2023-10-15</span>
+                            </div>
+                            <div class="message-preview">Regarding Form 3 Mathematics results...</div>
+                        </div>
+                        <div class="message-item">
+                            <div class="message-header">
+                                <span class="message-sender">Mrs. Sarah Johnson</span>
+                                <span style="font-size: 0.8rem;">2023-10-14</span>
+                            </div>
+                            <div class="message-preview">English department meeting scheduled...</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message-view">
+                        <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 8px;">
+                            <h3>Regarding Form 3 Mathematics results</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <strong>From:</strong> Dr. James Wilson<br>
+                                <strong>To:</strong> Administration<br>
+                                <strong>Date:</strong> 2023-10-15
+                            </div>
+                            <div style="line-height: 1.8;">
+                                <p>Dear Administration,</p>
+                                <p>I have completed grading the Form 3 Mathematics examinations and would like to request a meeting to discuss the overall performance and any necessary interventions for students who performed below expectations.</p>
+                                <p>Please let me know your availability for next week.</p>
+                                <p>Best regards,<br>Dr. James Wilson</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <textarea class="form-control" placeholder="Type your reply here..."></textarea>
+                            <button class="btn" style="margin-top: 10px;">Send Reply</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section id="calendar" class="page-section">
+                <h2 class="section-title">School Calendar</h2>
+                
+                <div class="calendar-header">
+                    <button class="btn btn-sm"><i class="fas fa-chevron-left"></i> Previous</button>
+                    <h3>October 2023</h3>
+                    <button class="btn btn-sm">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+                
+                <div class="calendar-grid">
+                    <div class="calendar-day header">Sun</div>
+                    <div class="calendar-day header">Mon</div>
+                    <div class="calendar-day header">Tue</div>
+                    <div class="calendar-day header">Wed</div>
+                    <div class="calendar-day header">Thu</div>
+                    <div class="calendar-day header">Fri</div>
+                    <div class="calendar-day header">Sat</div>
+                    
+                    <!-- Calendar days would be generated dynamically -->
+                    <div class="calendar-day other-month">25</div>
+                    <div class="calendar-day other-month">26</div>
+                    <div class="calendar-day other-month">27</div>
+                    <div class="calendar-day other-month">28</div>
+                    <div class="calendar-day other-month">29</div>
+                    <div class="calendar-day other-month">30</div>
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                    <div class="calendar-day">8</div>
+                    <div class="calendar-day">9</div>
+                    <div class="calendar-day">10</div>
+                    <div class="calendar-day">11</div>
+                    <div class="calendar-day">12</div>
+                    <div class="calendar-day">13</div>
+                    <div class="calendar-day">14
+                        <div class="calendar-event">Staff Meeting</div>
+                    </div>
+                    <div class="calendar-day">15</div>
+                    <div class="calendar-day">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day">18</div>
+                    <div class="calendar-day">19</div>
+                    <div class="calendar-day">20</div>
+                    <div class="calendar-day">21</div>
+                    <div class="calendar-day">22</div>
+                    <div class="calendar-day">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day">25</div>
+                    <div class="calendar-day">26</div>
+                    <div class="calendar-day">27</div>
+                    <div class="calendar-day">28</div>
+                    <div class="calendar-day">29</div>
+                    <div class="calendar-day">30</div>
+                    <div class="calendar-day">31</div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn" id="addEventBtn">Add New Event</button>
+                </div>
+            </section>
+
+            <!-- Documents Section -->
+            <section id="documents" class="page-section">
+                <h2 class="section-title">Document Management</h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Documents</h3>
+                    <p>Drag and drop files here or click to browse</p>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                    <button class="btn" onclick="document.getElementById('fileInput').click()">Select Files</button>
+                </div>
+                
+                <div class="file-list">
+                    <h3 class="section-title">Uploaded Documents</h3>
+                    
+                    <div class="file-filters" style="margin-bottom: 1rem;">
+                        <select id="documentFilter" class="form-control" style="width: 200px; display: inline-block;">
+                            <option value="all">All Documents</option>
+                            <option value="results">Results</option>
+                            <option value="admissions">Admissions</option>
+                            <option value="announcements">Announcements</option>
+                            <option value="reports">Reports</option>
+                        </select>
+                        <button class="btn btn-sm" onclick="filterDocuments()">Filter</button>
+                    </div>
+                    
+                    <div id="documents-list">
+                        <div class="file-item">
+                            <div class="file-info">
+                                <div class="file-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <div>First Term Results 2023.pdf</div>
+                                    <div style="font-size: 0.8rem; color: #666;">Uploaded: 2023-10-15 by Admin</div>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="role-badge role-admin">Admin</span>
+                                <span class="role-badge role-teacher">Teachers</span>
+                                <button class="btn btn-sm"><i class="fas fa-eye"></i> View</button>
+                                <button class="btn btn-sm btn-secondary"><i class="fas fa-download"></i> Download</button>
+                                <button class="btn btn-sm btn-danger"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- School Portal Section -->
+            <section id="portal" class="page-section">
+                <h2 class="section-title">School Portal</h2>
+                
+                <div class="portal-welcome" style="background: linear-gradient(135deg, var(--primary), #2c5aa0); color: white; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+                    <h2>Welcome to Oleba Seed Secondary School Portal</h2>
+                    <p>Access school information, announcements, and resources</p>
+                </div>
+                
+                <div class="portal-announcements">
+                    <h3 class="section-title">Announcements</h3>
+                    
+                    <div class="announcement-item">
+                        <div class="announcement-title">Mid-Term Break</div>
+                        <div class="announcement-content">
+                            <p>Please be informed that the mid-term break will commence on October 23rd and end on October 27th. School will resume on Monday, October 30th.</p>
+                        </div>
+                        <div class="announcement-meta">
+                            Posted by: Administration | Date: 2023-10-12
+                        </div>
+                    </div>
+                    
+                    <div class="announcement-item">
+                        <div class="announcement-title">Parent-Teacher Meeting</div>
+                        <div class="announcement-content">
+                            <p>The next parent-teacher meeting is scheduled for November 3rd, 2023. Please confirm your attendance with the class teachers.</p>
+                        </div>
+                        <div class="announcement-meta">
+                            Posted by: Administration | Date: 2023-10-10
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portal-resources" style="margin-top: 2rem;">
+                    <h3 class="section-title">Resources</h3>
+                    
+                    <div class="dashboard-cards">
+                        <div class="card">
+                            <i class="fas fa-book"></i>
+                            <h3>Academic Calendar</h3>
+                            <button class="btn btn-sm" style="margin-top: 10px;">View</button>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>School Policies</h3>
+                            <button class="btn btn-sm" style="margin-top: 10px;">View</button>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>Student Handbook</h3>
+                            <button class="btn btn-sm" style="margin-top: 10px;">View</button>
+                        </div>
+                        <div class="card">
+                            <i class="fas fa-chalkboard"></i>
+                            <h3>Learning Resources</h3>
+                            <button class="btn btn-sm" style="margin-top: 10px;">View</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="page-section">
+                <h2 class="section-title">System Settings</h2>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="users">User Management</button>
+                    <button class="tab-btn" data-tab="permissions">Permissions</button>
+                    <button class="tab-btn" data-tab="school-info">School Information</button>
+                </div>
+                
+                <div id="users-tab" class="tab-content active">
+                    <h3>User Accounts</h3>
+                    <button class="btn" style="margin-bottom: 1rem;" onclick="showAddUserModal()">Add New User</button>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Last Login</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Doe</td>
+                                    <td>john.doe@oleba.edu</td>
+                                    <td><span class="role-badge role-admin">Administrator</span></td>
+                                    <td>Today, 10:30 AM</td>
+                                    <td><span style="color: var(--success);">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Deactivate</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="permissions-tab" class="tab-content">
+                    <h3>Role Permissions</h3>
+                    <p>Configure what each user role can access and modify in the system.</p>
+                </div>
+                
+                <div id="school-info-tab" class="tab-content">
+                    <h3>School Information</h3>
+                    <div class="form-group">
+                        <label for="school-name">School Name</label>
+                        <input type="text" id="school-name" class="form-control" value="Oleba Seed Secondary School">
+                    </div>
+                    <div class="form-group">
+                        <label for="school-motto">Motto</label>
+                        <input type="text" id="school-motto" class="form-control" value="Excellence in Education">
+                    </div>
+                    <button class="btn">Save Changes</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="new-user-name">Full Name</label>
+                <input type="text" id="new-user-name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="new-user-email">Email</label>
+                <input type="email" id="new-user-email" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="new-user-role">Role</label>
+                <select id="new-user-role" class="form-control">
+                    <option value="admin">Administrator</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="student">Student</option>
+                    <option value="parent">Parent</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button class="btn btn-success">Create User</button>
+                <button class="btn btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    pageSections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const target = this.getAttribute('data-target');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+            
+            // Menu toggle for mobile
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+            });
+            
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // File upload functionality
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.style.borderColor = 'var(--primary)';
+                this.style.backgroundColor = '#f0f8ff';
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.style.borderColor = '#ccc';
+                this.style.backgroundColor = 'transparent';
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.style.borderColor = '#ccc';
+                this.style.backgroundColor = 'transparent';
+                
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+            
+            fileInput.addEventListener('change', function() {
+                handleFiles(this.files);
+            });
+        });
+        
+        function handleFiles(files) {
+            if (files.length > 0) {
+                alert(`Preparing to upload ${files.length} file(s). In a real application, these would be sent to the server.`);
+                // In a real application, you would upload files to the server here
+            }
+        }
+        
+        function filterDocuments() {
+            const filterValue = document.getElementById('documentFilter').value;
+            alert(`Filtering documents by: ${filterValue}. In a real application, this would filter the document list.`);
+        }
+        
+        function showAddUserModal() {
+            document.getElementById('addUserModal').classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        // Sample data for demonstration
+        // In a real application, this would come from a backend API
+        const sampleDocuments = [
+            { 
+                name: 'First Term Results 2023.pdf', 
+                type: 'results', 
+                uploaded: '2023-10-15', 
+                uploadedBy: 'Admin',
+                visibleTo: ['admin', 'teacher']
+            }
+        ];
+    </script>
+</body>
+</html>
